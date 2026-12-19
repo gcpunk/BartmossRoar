@@ -20,4 +20,5 @@ type SymmetricCipher interface {
 	Decrypt(ciphertext []byte) ([]byte, error)
 	NonceSize() int
 	Algorithm() EncAlgo
+	KeyLen() uint8
 }

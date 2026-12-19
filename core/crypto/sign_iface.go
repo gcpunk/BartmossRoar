@@ -14,6 +14,8 @@ type Signer interface {
 	// 确保 string(ctx) 安全
 	Sign(msg []byte, ctx []byte) ([]byte, error)
 	PublicKey() PublicKey
+	KeyLen() uint16
+	Bytes() ([]byte, error)
 }
 
 type PublicKey interface {
@@ -23,4 +25,6 @@ type PublicKey interface {
 	Bytes() ([]byte, error)
 
 	Algorithm() SignAlgo
+
+	KeyLen() uint16
 }

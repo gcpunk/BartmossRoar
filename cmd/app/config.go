@@ -19,6 +19,12 @@ type NodeInfo struct {
 	Address    []string `json:"address"`
 }
 
+type NodeSecret struct {
+	Identity    []byte `json:"identity"`
+	RootSignKey []byte `json:"rootSignKey"`
+	BlsKey      []byte `json:"blsKey"`
+}
+
 func MarshalNodeSetInfoToJSON(node NodeSetInfo) ([]byte, error) {
 	return json.Marshal(node)
 }
@@ -70,4 +76,18 @@ func ReadBrConfig(path string) (Config, error) {
 	}
 
 	return UnmarshalJSONToBrConfig(b)
+}
+
+func MarshalNodeSecretToJSON(secret NodeSecret) ([]byte, error) {
+	return json.Marshal(secret)
+}
+
+func UnmarshalJSONToNodeSecret(b []byte) (NodeSecret, error) {
+	var nodeSecret NodeSecret
+
+	if err := json.Unmarshal(b, &nodeSecret); err != nil {
+		return NodeSecret{}, err
+	}
+
+	return nodeSecret, nil
 }

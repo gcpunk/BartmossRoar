@@ -8,15 +8,22 @@ import (
 	"github.com/erashaperavm/BartmossRoar/core/crypto"
 )
 
-// 确保实现你的接口
 var _ crypto.KEMScheme = (*X25519MLKEM768Scheme)(nil)
 
 type X25519MLKEM768Pk struct {
 	pk kem.PublicKey
 }
 
+func (x2m7p *X25519MLKEM768Pk) KeyLen() uint16 {
+	return uint16(hybrid.X25519MLKEM768().PublicKeySize())
+}
+
 type X25519MLKEM768Sk struct {
 	sk kem.PrivateKey
+}
+
+func (x2m7s *X25519MLKEM768Sk) KeyLen() uint16 {
+	return uint16(hybrid.X25519MLKEM768().PrivateKeySize())
 }
 
 type X25519MLKEM768Scheme struct {
@@ -117,3 +124,8 @@ func (s *X25519MLKEM768Scheme) UnmarshalBinaryPrivateKey(data []byte) (crypto.KE
 func (s *X25519MLKEM768Scheme) Name() string {
 	return s.scheme.Name()
 }
+
+var (
+	_ crypto.KEMPublicKey  = (*X25519MLKEM768Pk)(nil)
+	_ crypto.KEMPrivateKey = (*X25519MLKEM768Sk)(nil)
+)

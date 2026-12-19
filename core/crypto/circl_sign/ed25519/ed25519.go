@@ -16,8 +16,20 @@ type Ed25519Signer struct {
 	sk ed25519.PrivateKey
 }
 
+func (e2s *Ed25519Signer) Bytes() ([]byte, error) {
+	return e2s.sk.MarshalBinary()
+}
+
+func (e2s *Ed25519Signer) KeyLen() uint16 {
+	return ed25519.PrivateKeySize
+}
+
 type Ed25519Verifyer struct {
 	pk ed25519.PublicKey
+}
+
+func (e2v *Ed25519Verifyer) KeyLen() uint16 {
+	return ed25519.PublicKeySize
 }
 
 func (e2s *Ed25519Signer) Sign(msg []byte, ctx []byte) ([]byte, error) {

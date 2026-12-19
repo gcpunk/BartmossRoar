@@ -16,8 +16,20 @@ type Mldsa65Signer struct {
 	sk mldsa65.PrivateKey
 }
 
+func (m65s *Mldsa65Signer) Bytes() ([]byte, error) {
+	return m65s.sk.MarshalBinary()
+}
+
+func (m65s *Mldsa65Signer) KeyLen() uint16 {
+	return mldsa65.PrivateKeySize
+}
+
 type Mldsa65Verifyer struct {
 	pk mldsa65.PublicKey
+}
+
+func (m65v *Mldsa65Verifyer) KeyLen() uint16 {
+	return mldsa65.PublicKeySize
 }
 
 func (m65s *Mldsa65Signer) Sign(msg []byte, ctx []byte) ([]byte, error) {

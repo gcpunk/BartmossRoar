@@ -16,11 +16,19 @@ const ikmSize = 32
 type Scheme struct{}
 
 type Signer struct {
-	key *circlbls.PrivateKey[circlbls.G1]
+	key *circlbls.PrivateKey[circlbls.G2]
+}
+
+func (s *Signer) KeyLen() uint8 {
+	return 32
 }
 
 type PublicKey struct {
-	key *circlbls.PublicKey[circlbls.G1]
+	key *circlbls.PublicKey[circlbls.G2]
+}
+
+func (p *PublicKey) KeyLen() uint8 {
+	return 48
 }
 
 func (Scheme) Algorithm() crypto.BlsAlgo {
@@ -34,7 +42,7 @@ func (Scheme) GenerateKeyPair() (crypto.BlsSigner, crypto.BlsPublicKey, error) {
 	}
 	defer clear(ikm)
 
-	sk, err := circlbls.KeyGen[circlbls.G1](ikm, nil, nil)
+	sk, err := circlbls.KeyGen[circlbls.G2](ikm, nil, nil)
 	if err != nil {
 		return nil, nil, fmt.Errorf("generate BLS12-381 key: %w", err)
 	}
@@ -57,7 +65,7 @@ func (s *Signer) Equal(x stdcrypto.PrivateKey) bool {
 	switch other := x.(type) {
 	case *Signer:
 		return other != nil && s.key.Equal(other.key)
-	case *circlbls.PrivateKey[circlbls.G1]:
+	case *circlbls.PrivateKey[circlbls.G2]:
 		return s.key.Equal(other)
 	default:
 		return false
@@ -82,7 +90,7 @@ func (s *Signer) UnmarshalBinary(data []byte) error {
 	if s == nil {
 		return errors.New("unmarshal BLS12-381 private key into nil signer")
 	}
-	key := new(circlbls.PrivateKey[circlbls.G1])
+	key := new(circlbls.PrivateKey[circlbls.G2])
 	if err := key.UnmarshalBinary(data); err != nil {
 		return err
 	}
@@ -101,7 +109,7 @@ func (p *PublicKey) Equal(x stdcrypto.PublicKey) bool {
 	switch other := x.(type) {
 	case *PublicKey:
 		return other != nil && p.key.Equal(other.key)
-	case *circlbls.PublicKey[circlbls.G1]:
+	case *circlbls.PublicKey[circlbls.G2]:
 		return p.key.Equal(other)
 	default:
 		return false
@@ -119,7 +127,7 @@ func (p *PublicKey) UnmarshalBinary(data []byte) error {
 	if p == nil {
 		return errors.New("unmarshal BLS12-381 public key into nil key")
 	}
-	key := new(circlbls.PublicKey[circlbls.G1])
+	key := new(circlbls.PublicKey[circlbls.G2])
 	if err := key.UnmarshalBinary(data); err != nil {
 		return err
 	}
@@ -143,7 +151,7 @@ func (Scheme) Aggregate(sigs []crypto.Signature) (crypto.Signature, error) {
 	for i, sig := range sigs {
 		encoded[i] = sig
 	}
-	aggregated, err := circlbls.Aggregate(circlbls.G1{}, encoded)
+	aggregated, err := circlbls.Aggregate(circlbls.G2{}, encoded)
 	if err != nil {
 		return nil, fmt.Errorf("aggregate BLS12-381 signatures: %w", err)
 	}
@@ -159,7 +167,7 @@ func (Scheme) VerifyAggregate(
 		return false
 	}
 
-	keys := make([]*circlbls.PublicKey[circlbls.G1], len(publicKeys))
+	keys := make([]*circlbls.PublicKey[circlbls.G2], len(publicKeys))
 	for i, publicKey := range publicKeys {
 		key, ok := publicKey.(*PublicKey)
 		if !ok || key == nil || key.key == nil {

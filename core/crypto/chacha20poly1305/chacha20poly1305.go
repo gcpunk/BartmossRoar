@@ -19,6 +19,10 @@ type ChaCha20poly1305Cipher struct {
 	aead cipher.AEAD
 }
 
+func (c2p1c *ChaCha20poly1305Cipher) KeyLen() uint8 {
+	return chacha20poly1305.KeySize
+}
+
 func (c2p1c *ChaCha20poly1305Cipher) Encrypt(plaintext []byte) ([]byte, error) {
 	nonce := make([]byte, c2p1c.aead.NonceSize(), c2p1c.aead.NonceSize()+len(plaintext)+c2p1c.aead.Overhead())
 	if _, err := rand.Read(nonce); err != nil {
@@ -62,3 +66,7 @@ func New(key crypto.SymmetricCipherKey) (*ChaCha20poly1305Cipher, error) {
 	}
 	return &ChaCha20poly1305Cipher{aead: aead}, nil
 }
+
+var (
+	_ crypto.SymmetricCipher = (*ChaCha20poly1305Cipher)(nil)
+)

@@ -11,6 +11,7 @@ type KEMPublicKey interface {
 	MarshalBinary() ([]byte, error)
 	Scheme() KEMScheme
 	Equal(key KEMPublicKey) bool
+	KeyLen() uint16
 }
 
 // KEMPrivateKey 封装私钥
@@ -18,6 +19,7 @@ type KEMPrivateKey interface {
 	MarshalBinary() ([]byte, error)
 	Public() KEMPublicKey
 	Scheme() KEMScheme
+	KeyLen() uint16
 }
 
 // KEMScheme 是算法的核心操作接口

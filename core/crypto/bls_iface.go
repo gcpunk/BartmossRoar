@@ -19,6 +19,7 @@ type BlsSigner interface {
 	Public() stdcrypto.PublicKey
 	UnmarshalBinary(data []byte) error
 	Validate() bool
+	KeyLen() uint8
 }
 
 type BlsPublicKey interface {
@@ -27,6 +28,7 @@ type BlsPublicKey interface {
 	UnmarshalBinary(data []byte) error
 	Validate() bool
 	Verify(msg []byte, sig Signature) bool
+	KeyLen() uint8
 }
 
 // BlsScheme provides key generation and signature aggregation for one algorithm.

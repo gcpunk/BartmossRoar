@@ -17,8 +17,7 @@ func ConstructSyncSignKeySender(targetTag []ID, protocol Proto, content []byte, 
 		Payload: Payload{
 			SendTimestamp: curr,
 			Protocol: protocol,
-			Content: 
-			TempSig: make([]byte, 0),
+			Content:,
 		},
 		TempSig: make([]byte, 0),
 	}
