@@ -7,9 +7,12 @@ type Signal byte
 type Proto = byte
 
 const (
-	SYNC_SIG_KEY Signal = iota
-	SYNC_KEM_KEY
-	SYNC_ENC_KEY
+	SYNC_SIG_KEY_SENDER Signal = iota
+	SYNC_KEM_KEY_SENDER
+	SYNC_ENC_KEY_SENDER
+	SYNC_SIG_KEY_RECEIVER
+	SYNC_KEM_KEY_RECEIVER
+	SYNC_ENC_KEY_RECEIVER
 	SEND_MSG
 
 	// DUMMY is unseen
@@ -37,7 +40,7 @@ type OriginDataPack struct {
 		LatestTopTimeStamp plaintext
 		the latest receiver should update it
 	*/
-	LatestTopTimeStamp uint64
+	LatestTopTimeStamp int64
 
 	/*
 		Payload ciphertext
@@ -57,7 +60,7 @@ type Payload struct {
 		TempSig
 		the real send timestamp
 	*/
-	SendTimestamp uint64
+	SendTimestamp int64
 
 	/*
 		Protocol

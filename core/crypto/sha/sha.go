@@ -1,7 +1,6 @@
 package sha
 
 import (
-	"errors"
 	"fmt"
 
 	"github.com/erashaperavm/BartmossRoar/core/crypto"
@@ -22,7 +21,7 @@ func (s2 *Sha256Hasher) HashMany(manyBytes [][]byte) ([]crypto.HashSum, error) {
 		hh.Reset()
 		j, err := hh.Write(b)
 		if err != nil {
-			return nil, errors.New(fmt.Sprintf("%d sha256 hash error: %v", j, err))
+			return nil, fmt.Errorf("%d sha256 hash error: %v", j, err)
 		}
 		var sum crypto.HashSum
 		// Hasher.Sum(nil) 返回 []byte，长度 32
