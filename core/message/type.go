@@ -7,10 +7,9 @@ type Signal byte
 type Proto = byte
 
 const (
-	SYNC_SIG_KEY_SENDER Signal = iota
-	SYNC_KEM_KEY_SENDER
+	SYNC_SIG_KEY Signal = iota
 	SYNC_ENC_KEY_SENDER
-	SYNC_SIG_KEY_RECEIVER
+	SYNC_KEM_KEY_SENDER
 	SYNC_KEM_KEY_RECEIVER
 	SYNC_ENC_KEY_RECEIVER
 	SEND_MSG
@@ -70,7 +69,7 @@ type Payload struct {
 
 	/*
 		Content
-		meaningful data
+		meaningful data, from structure transformed by gob
 	*/
 	Content []byte
 

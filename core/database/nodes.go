@@ -4,6 +4,8 @@ import (
 	"bytes"
 	"encoding/gob"
 	"fmt"
+
+	"github.com/erashaperavm/BartmossRoar/core/crypto"
 )
 
 type ID = [32]byte
@@ -16,7 +18,8 @@ type NodeDB struct {
 type NodeRecord struct {
 	Identity ID
 
-	SignKey    [][]byte // .Bytes()
+	SignKeyCycle    map[crypto.SignAlgo][]byte
+	RootSignKey []byte // root sign key has only one
 	EncryptKey [][]byte // [:]
 
 	// Multi-addresses for a node, which can be used for different network protocols or interfaces
@@ -28,7 +31,8 @@ type NodeRecord struct {
 // Important: The Identity field of the NodeRecord is used as the key for storage, and it is not stored in the value itself.
 func (db *NodeDB) RecordNode(node NodeRecord) error {
 	nd := NodeRecord{
-		SignKey:    node.SignKey,
+		RootSignKey: node.RootSignKey,
+		SignKeyCycle: node.SignKeyCycle,
 		EncryptKey: node.EncryptKey,
 		Address:    node.Address,
 	}
